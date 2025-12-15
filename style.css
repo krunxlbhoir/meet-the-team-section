@@ -1,0 +1,165 @@
+/* --- Global Reset & Modern Font --- */
+:root {
+  --primary-color: #2a63ff; /* A modern blue accent */
+  --text-color: #333;
+  --bg-light: #f9f9f9;
+  --card-bg: #fff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif; /* New font */
+  background-color: var(--bg-light);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+/* --- Section Styling --- */
+.team-section {
+  padding: 80px 20px; /* Increased padding */
+  max-width: 1300px; /* Slightly wider */
+  margin: auto;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 3rem; /* Larger, more impactful title */
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #1a1a1a;
+  letter-spacing: -0.5px;
+}
+
+.section-subtitle {
+    text-align: center;
+    font-size: 1.15rem;
+    max-width: 700px; /* Constrain width for readability */
+    margin: 0px auto 60px auto; /* Center it and add space below */
+    color: #666; /* Lighter color for secondary text */
+    line-height: 1.6;
+}
+
+/* --- Grid Layout --- */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 30px; /* Increased gap */
+}
+
+/* --- Team Card Styling & Shadow --- */
+.team-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px; /* Slightly larger border-radius */
+  height: 350px; /* Slightly taller */
+  background-color: var(--card-bg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); /* Modern, subtle shadow */
+  cursor: pointer;
+  transition: box-shadow 0.3s ease;
+}
+
+.team-card:hover {
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15); /* More prominent shadow on hover */
+}
+
+.team-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Smoother, more exciting transition */
+}
+
+/* --- Overlay & Info Styling --- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  /* Use flex to position the info at the bottom */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 25px;
+  color: #fff;
+  opacity: 0; /* Initially hidden */
+  transition: opacity 0.4s ease;
+  
+  /* Modern, lighter dark overlay with less aggressive gradient */
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.5) 50%,
+    rgba(0, 0, 0, 0.85) 100%
+  );
+}
+
+.info {
+  /* This container allows us to apply an initial transformation */
+  transform: translateY(100%);
+  transition: transform 0.4s ease-out 0.1s; /* Delayed for a reveal effect */
+}
+
+.overlay h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.overlay p {
+  font-size: 1rem;
+  opacity: 0.95;
+  color: var(--primary-color); /* Use the accent color here */
+  font-weight: 600;
+}
+
+/* --- Hover Effects --- */
+.team-card:hover img {
+  transform: scale(1.1); /* Slightly more zoom */
+}
+
+.team-card:hover .overlay {
+  opacity: 1; /* Show the overlay */
+}
+
+.team-card:hover .info {
+  transform: translateY(0); /* Slide the text up */
+}
+
+
+/* --- Responsive Design (Updated for better breakpoints) --- */
+@media (max-width: 1200px) {
+  .team-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+  }
+  .team-card {
+    height: 300px;
+  }
+  .section-title {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+  }
+  .section-subtitle{
+    font-size: 1rem;
+    margin-bottom: 40px;
+  }
+}
+
+@media (max-width: 500px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .team-card {
+    height: 350px;
+  }
+}
